@@ -1,6 +1,5 @@
-.tmux/
 nvim-pack-lock.json
 .zcompdump
 .zsh_history
-.config/zsh/volatile
+private.zsh
 .DS_Store

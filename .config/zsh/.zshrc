@@ -55,12 +55,6 @@ if command -v zinit >/dev/null 2>&1; then
     zinit light hlissner/zsh-autopair
 fi
 
-export KEYTIMEOUT=1
-
-if command -v zoxide >/dev/null 2>&1; then
-    eval "$(zoxide init zsh)"
-fi
-
 export STARSHIP_CONFIG="$XDG_CONFIG_HOME/starship/starship.toml"
 
 if command -v starship >/dev/null 2>&1; then
@@ -84,9 +78,9 @@ function lg() {
     fi
 }
 
-[[ -r "$XDG_CONFIG_HOME/zsh/volatile" ]] && source "$XDG_CONFIG_HOME/zsh/volatile"
-[[ -r "$XDG_CONFIG_HOME/zsh/aliases" ]] && source "$XDG_CONFIG_HOME/zsh/aliases"
-[[ -r "$XDG_CONFIG_HOME/zsh/exports" ]] && source "$XDG_CONFIG_HOME/zsh/exports"
+[[ -r "$XDG_CONFIG_HOME/zsh/private.zsh" ]] && source "$XDG_CONFIG_HOME/zsh/private.zsh"
+[[ -r "$XDG_CONFIG_HOME/zsh/aliases.zsh" ]] && source "$XDG_CONFIG_HOME/zsh/aliases.zsh"
+[[ -r "$XDG_CONFIG_HOME/zsh/exports.zsh" ]] && source "$XDG_CONFIG_HOME/zsh/exports.zsh"
 
 function proxy {
     local action="${1:-}"
@@ -120,6 +114,11 @@ function proxy {
     esac
 }
 
+host_os=$(uname)
+if [[ "$host_os" == "Darwin" ]] && scutil --proxy | grep -E "Enable\s*:\s*1" >/dev/null 2>&1; then
+    proxy enable "$DEFAULT_PROXY" >/dev/null
+fi
+
 function ssh {
     if [[ -n "${SSH_PROXY:-}" ]]; then
         command ssh -o "ProxyCommand=nc -X 5 -x $SSH_PROXY %h %p" "$@"
@@ -137,11 +136,6 @@ export PAGER="${PAGER:-less}"
 
 export NO_PROXY=localhost,127.0.0.1
 
-host_os=$(uname)
-if [[ "$host_os" == "Darwin" ]] && scutil --proxy | grep -E "Enable\s*:\s*1" >/dev/null 2>&1; then
-    proxy enable "$DEFAULT_PROXY" >/dev/null
-fi
-
 if command -v systemd-detect-virt &>/dev/null; then
     export PHYSICAL_OR_VIRTUAL="virt"
 else
@@ -149,3 +143,5 @@ else
 fi
 
 export UV_SYSTEM_CERTS=true
+
+export KEYTIMEOUT=1
