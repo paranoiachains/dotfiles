@@ -4,7 +4,6 @@ vim.keymap.set("n", "<S-Tab>", vim.cmd.bprevious)
 vim.keymap.set("n", "<leader>q", vim.cmd.bdelete)
 
 vim.keymap.set("n", "<leader>tn", vim.cmd.tabnew)
-vim.keymap.set("n", "<leader>tc", vim.cmd.close)
 
 vim.keymap.set("t", "<C-\\>", "<C-\\><C-n>")
 vim.keymap.set("t", "<C-w>h", "<C-\\><C-n><C-w>h")
@@ -14,7 +13,7 @@ vim.keymap.set("t", "<C-w>l", "<C-\\><C-n><C-w>l")
 
 vim.keymap.set({ "n", "v", "o" }, "$", "g_", { noremap = true })
 
-vim.keymap.set("n", "<Esc><Esc>", vim.cmd.nohlsearch, { silent = true })
+vim.keymap.set("n", "<Esc>", vim.cmd.nohlsearch, { silent = true })
 
 -- stolen from lazy
 vim.api.nvim_create_autocmd("TextYankPost", {
@@ -69,3 +68,7 @@ vim.keymap.set("n", "<C-t>", function()
 	vim.bo[buf].buflisted = false
 	vim.cmd.startinsert()
 end, { desc = "Open terminal" })
+
+vim.keymap.set("i", "<c-k>", function()
+	vim.lsp.completion.get()
+end)
