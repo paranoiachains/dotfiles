@@ -103,7 +103,7 @@ function proxy {
         ;;
 
     disable)
-        unset HTTP_PROXY HTTPS_PROXY ALL_PROXY
+        unset HTTP_PROXY HTTPS_PROXY ALL_PROXY http_proxy https_proxy
 
         echo "disabled proxy"
         ;;
