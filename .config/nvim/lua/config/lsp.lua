@@ -17,4 +17,4 @@ vim.diagnostic.config({
 	virtual_text = false,
 })
 
-vim.lsp.enable({ "c", "bash", "rust", "lua", "python", "html", "css", "js", "swift" })
+vim.lsp.enable({ "c", "bash", "rust", "lua", "python", "html", "css", "js", "swift", "go" })
