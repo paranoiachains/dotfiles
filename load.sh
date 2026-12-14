@@ -17,6 +17,7 @@ APPS=(
     tmux
     waybar
     zsh
+    opencode
 )
 
 COMMAND="${1:-}"
