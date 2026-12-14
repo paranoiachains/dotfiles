@@ -136,7 +136,7 @@ export PAGER="${PAGER:-less}"
 
 export NO_PROXY=localhost,127.0.0.1
 
-if command -v systemd-detect-virt &>/dev/null; then
+if command -v systemd-detect-virt &>/dev/null && systemd-detect-virt --quiet; then
     export PHYSICAL_OR_VIRTUAL="virt"
 else
     export PHYSICAL_OR_VIRTUAL="phys"
