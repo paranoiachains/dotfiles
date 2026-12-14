@@ -1,0 +1,41 @@
+{
+  "theme": {
+    "name": "tokyonight",
+    "mode": "dark"
+  },
+  "diffs": {
+    "wrap": "word",
+    "view": "auto"
+  },
+  "session": {
+    "sidebar": "hide",
+    "scrollbar": true,
+    "image_preview": true,
+    "thinking": "hide",
+    "grouping": "auto",
+    "new_location": "launch",
+    "permissions": "autoaccept",
+    "submit_scroll": "bottom",
+    "markdown": "rendered",
+    "verbosity": "low"
+  },
+  "animations": false,
+  "mini": {
+    "mono": true,
+    "footer": "hide",
+    "splash": "hide"
+  },
+  "scroll": {
+    "speed": 6
+  },
+  "prompt": {
+    "image_preview": false
+  },
+  "leader": {
+    "timeout": 1750
+  },
+  "terminal": {
+    "title": true,
+    "copy": "select"
+  }
+}
