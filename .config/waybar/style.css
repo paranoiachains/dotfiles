@@ -60,3 +60,10 @@ window#waybar {
     color: #c0caf5;
     font-weight: 700;
 }
+
+#memory,
+#pulseaudio,
+#custom-weather {
+  padding-left: 1rem;
+  padding-right: 1rem;
+}

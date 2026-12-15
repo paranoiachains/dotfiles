@@ -54,6 +54,9 @@ output HDMI-A-1 {
     pos 0 180
 }
 
+workspace 1 output HDMI-A-1
+workspace 2 output DP-1
+
 input type:keyboard {
     xkb_layout us,ru
     xkb_options grp:alt_shift_toggle
