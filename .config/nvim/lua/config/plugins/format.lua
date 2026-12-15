@@ -40,6 +40,7 @@ require("conform").setup({
 		htmldjango = { "prettier" },
 		json = { "prettier" },
 		jsonc = { "prettier" },
+		toml = { "tombi" },
 		swift = { "swift_format" },
 		go = { "go", "fmt", vim.api.nvim_buf_get_name(0) },
 		["_"] = { "trim_whitespace" },
