@@ -27,4 +27,4 @@ gh = "latest"
 "~/.zshenv" = { mode = "track" }
 
 [settings.history]
-allow_secret_values = ["password123"]
+allow_secret_values = ["qpdf --password=secret123 --decrypt encrypted.pdf decrypted.pdf"]
