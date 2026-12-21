@@ -1,0 +1,16 @@
+[tools]
+lima = "latest"
+go = "latest"
+rust = "latest"
+uv = "latest"
+ripgrep = "latest"
+fd = "latest"
+starship = "latest"
+tmux = "latest"
+kubectl = "latest"
+"github:neovim/neovim" = "nightly"
+"go:golang.org/x/tools/gopls" = "latest"
+
+[dotfiles]
+"~/.config/mise/mise.toml" = { mode = "track" }
+"~/.config/zsh/.zshrc" = { mode = "track" }
