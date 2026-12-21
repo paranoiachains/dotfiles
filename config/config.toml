@@ -1,0 +1,20 @@
+[tools]
+go = "latest"
+rust = "latest"
+uv = "latest"
+ripgrep = "latest"
+fd = "latest"
+starship = "latest"
+tmux = "latest"
+kubectl = "latest"
+"github:neovim/neovim" = "nightly"
+tombi = "latest"
+gh = "latest"
+
+[dotfiles]
+"~/.config/ghostty" = { mode = "track" }
+"~/.config/mise/config.toml" = { mode = "track" }
+"~/.config/starship" = { mode = "track" }
+"~/.config/tmux" = { mode = "track" }
+"~/.config/zsh" = { mode = "track", exclude = [".zcompdump", ".zsh_history"] }
+"~/.zshenv" = { mode = "track" }
