@@ -1,0 +1,27 @@
+font=Inter 11
+
+background-color=#16161eff
+text-color=#c0caf5ff
+border-color=#7aa2f7ff
+border-size=0
+border-radius=7
+
+max-icon-size=24
+
+width=350
+height=120
+padding=14
+margin=12
+
+default-timeout=5000
+ignore-timeout=0
+
+anchor=top-right
+layer=overlay
+
+markup=1
+
+max-visible=5
+sort=-time
+
+progress-color=over #292e42ff
