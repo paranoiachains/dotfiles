@@ -17,4 +17,5 @@ gh = "latest"
 "~/.config/starship" = { mode = "track" }
 "~/.config/tmux" = { mode = "track" }
 "~/.config/zsh" = { mode = "track", exclude = [".zcompdump", ".zsh_history", "private.zsh"] }
+"~/.config/nvim" = { mode = "track", exclude = ["nvim-pack-lock.json"] }
 "~/.zshenv" = { mode = "track" }
