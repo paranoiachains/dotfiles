@@ -43,6 +43,9 @@ permissions:
   - action: external_directory
     resource: "*"
     effect: ask
+  - action: external_directory
+    resource: "/tmp/*"
+    effect: allow
   - action: skill
     resource: "*"
     effect: allow
