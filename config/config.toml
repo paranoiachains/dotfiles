@@ -6,10 +6,8 @@ ripgrep = "latest"
 fd = "latest"
 starship = "latest"
 tmux = "latest"
-kubectl = "latest"
 "github:neovim/neovim" = "nightly"
-tombi = "latest"
-gh = "latest"
+kubectl = { version = "latest", lazy = true }
 
 [dotfiles]
 "~/.config/ghostty" = { mode = "track" }
@@ -25,6 +23,17 @@ gh = "latest"
   "skills",
 ] }
 "~/.zshenv" = { mode = "track" }
+"~/.config/hypr" = { mode = "track", variants = [{ "profile" = "desktop", "os" = "linux" }] }
+"~/.config/quickshell" = { mode = "track", variants = [{ "profile" = "desktop", "os" = "linux" }] }
+"~/.config/mako" = { mode = "track", variants = [{ "profile" = "desktop", "os" = "linux" }] }
 
 [settings.history]
+sync = "manual"
 allow_secret_values = ["secret123", "mypassword"]
+
+[settings.write_targets]
+tools = "~/.config/mise/config.local.toml"
+
+[history.origin]
+url = "https://github.com/paranoiachains/dotfiles.git"
+branch = "mise"
