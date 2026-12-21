@@ -27,4 +27,4 @@ gh = "latest"
 "~/.zshenv" = { mode = "track" }
 
 [settings.history]
-allow_secret_values = ["secret123"]
+allow_secret_values = ["secret123", "mypassword"]
