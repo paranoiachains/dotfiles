@@ -16,5 +16,5 @@ gh = "latest"
 "~/.config/mise/config.toml" = { mode = "track" }
 "~/.config/starship" = { mode = "track" }
 "~/.config/tmux" = { mode = "track" }
-"~/.config/zsh" = { mode = "track", exclude = [".zcompdump", ".zsh_history"] }
+"~/.config/zsh" = { mode = "track", exclude = [".zcompdump", ".zsh_history", "private.zsh"] }
 "~/.zshenv" = { mode = "track" }
