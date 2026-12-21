@@ -25,3 +25,6 @@ gh = "latest"
   "skills",
 ] }
 "~/.zshenv" = { mode = "track" }
+
+[settings.history]
+allow_secret_values = ["password123"]
