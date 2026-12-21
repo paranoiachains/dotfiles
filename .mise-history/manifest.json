@@ -1,6 +1,41 @@
 {
   "format": 1,
-  "enrollment": [],
+  "enrollment": [
+    {
+      "path": "home/.config/ghostty",
+      "autosave": true,
+      "encrypt": false,
+      "variants": []
+    },
+    {
+      "path": "home/.config/starship",
+      "autosave": true,
+      "encrypt": false,
+      "variants": []
+    },
+    {
+      "path": "home/.config/tmux",
+      "autosave": true,
+      "encrypt": false,
+      "variants": []
+    },
+    {
+      "path": "home/.config/zsh",
+      "autosave": true,
+      "encrypt": false,
+      "variants": [],
+      "exclude": [
+        ".zcompdump",
+        ".zsh_history"
+      ]
+    },
+    {
+      "path": "home/.zshenv",
+      "autosave": true,
+      "encrypt": false,
+      "variants": []
+    }
+  ],
   "exclude": [],
   "recipients": [],
   "permissions": {}
