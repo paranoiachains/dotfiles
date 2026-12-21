@@ -8,12 +8,6 @@
       "variants": []
     },
     {
-      "path": "config/mise.toml",
-      "autosave": true,
-      "encrypt": false,
-      "variants": []
-    },
-    {
       "path": "home/.config/ghostty",
       "autosave": true,
       "encrypt": false,
