@@ -1,0 +1,35 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "share": "disabled",
+  "formatter": false,
+  "shell": "zsh",
+  "lsp": {},
+  "username": "keira",
+  "update": "disable",
+  "default_agent": "chat",
+  "snapshots": true,
+  "experimental": {
+    "todo": true,
+  },
+  "policies": [
+    { "action": "provider.use", "resource": "*", "effect": "deny" },
+    { "action": "provider.use", "resource": "opencode", "effect": "allow" },
+  ],
+  "mcp": {
+    "servers": {
+      "filesystem": {
+        "type": "local",
+        "command": ["npx", "-y", "@modelcontextprotocol/server-filesystem"],
+      },
+      "burp": {
+        "type": "remote",
+        "url": "http://127.0.0.1:9876/mcp",
+        "disabled": true,
+      },
+      "exa": {
+        "type": "remote",
+        "url": "https://mcp.exa.ai/mcp",
+      },
+    },
+  },
+}

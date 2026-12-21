@@ -23,6 +23,18 @@
       ]
     },
     {
+      "path": "home/.config/opencode",
+      "autosave": true,
+      "encrypt": false,
+      "variants": [],
+      "include": [
+        "opencode.jsonc",
+        "cli.json",
+        "agents",
+        "skills"
+      ]
+    },
+    {
       "path": "home/.config/starship",
       "autosave": true,
       "encrypt": false,
@@ -54,5 +66,7 @@
   ],
   "exclude": [],
   "recipients": [],
-  "permissions": {}
+  "permissions": {
+    "home/.config/opencode/cli.json": 384
+  }
 }

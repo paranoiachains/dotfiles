@@ -18,4 +18,10 @@ gh = "latest"
 "~/.config/tmux" = { mode = "track" }
 "~/.config/zsh" = { mode = "track", exclude = [".zcompdump", ".zsh_history", "private.zsh"] }
 "~/.config/nvim" = { mode = "track", exclude = ["nvim-pack-lock.json"] }
+"~/.config/opencode" = { mode = "track", include = [
+  "opencode.jsonc",
+  "cli.json",
+  "agents",
+  "skills",
+] }
 "~/.zshenv" = { mode = "track" }
