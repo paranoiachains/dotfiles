@@ -33,6 +33,8 @@ ShellRoot {
     readonly property string fMain: "Inter"
     readonly property string fIcon: "JetBrainsMono Nerd Font"
 
+    readonly property string activeLayoutEvent: "activelayout"
+
     property bool launcherOpen: false
     property bool powerOpen: false
     property bool idleInhibited: false
@@ -42,7 +44,7 @@ ShellRoot {
     property date now: new Date()
     property string wifiName: "…"
     property string weatherText: "--°C"
-    property string kbLayout: "US"
+    property string kbLayout: "?"
     property int cpuUsage: 0
     property string memUsed: "0.0"
     property int tempC: 0
@@ -60,6 +62,7 @@ ShellRoot {
             root.closeOverlays();
         }
     }
+
 
     function toggleLauncher() {
         powerOpen = false;
@@ -237,22 +240,6 @@ ShellRoot {
         triggeredOnStart: true
         onTriggered: if (!weatherProc.running)
             weatherProc.running = true
-    }
-
-    Process {
-        id: kbProc
-        command: ["sh", "-c", "hyprctl devices 2>/dev/null | awk -F': ' '/active keymap:/ {print toupper(substr($2,1,2)); exit}'"]
-        stdout: StdioCollector {
-            onStreamFinished: root.kbLayout = text.trim() || "US"
-        }
-    }
-    Timer {
-        interval: 1500
-        running: true
-        repeat: true
-        triggeredOnStart: true
-        onTriggered: if (!kbProc.running)
-            kbProc.running = true
     }
 
     function activeTitleFor(mon) {
@@ -608,8 +595,14 @@ ShellRoot {
                             }
                         }
 
-                        // Keyboard layout
                         Rectangle {
+                            Connections {
+                                target: Hyprland
+                                function onRawEvent(event): string {
+                                    if (event.name == root.activeLayoutEvent)
+                                        root.kbLayout = event.parse(2)[1].slice(0, 2).toLowerCase();
+                                }
+                            }
                             implicitWidth: kbRow.implicitWidth + 16
                             implicitHeight: 28
                             radius: 9
