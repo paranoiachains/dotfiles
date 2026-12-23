@@ -5,12 +5,6 @@ vim.keymap.set("n", "<leader>q", vim.cmd.bdelete)
 
 vim.keymap.set("n", "<leader>tn", vim.cmd.tabnew)
 
-vim.keymap.set("t", "<C-\\>", "<C-\\><C-n>")
-vim.keymap.set("t", "<C-w>h", "<C-\\><C-n><C-w>h")
-vim.keymap.set("t", "<C-w>j", "<C-\\><C-n><C-w>j")
-vim.keymap.set("t", "<C-w>k", "<C-\\><C-n><C-w>k")
-vim.keymap.set("t", "<C-w>l", "<C-\\><C-n><C-w>l")
-
 vim.keymap.set({ "n", "v", "o" }, "$", "g_", { noremap = true })
 
 vim.keymap.set("n", "<Esc>", vim.cmd.nohlsearch, { silent = true })
@@ -34,9 +28,10 @@ local function telescope_picker(name, opts)
 	end
 end
 
-vim.keymap.set("n", "<leader>fd", telescope_picker("find_files"))
-vim.keymap.set("n", "<leader>fg", telescope_picker("live_grep"))
-vim.keymap.set("n", "<leader>fb", telescope_picker("buffers"))
+vim.keymap.set("n", "<leader>fd", telescope_picker("find_files", {}))
+vim.keymap.set("n", "<leader>fg", telescope_picker("live_grep", {}))
+vim.keymap.set("n", "<leader>fb", telescope_picker("buffers", {}))
+vim.keymap.set("n", "<leader>fr", telescope_picker("lsp_references", {}))
 
 vim.keymap.set("n", "<leader>fn", function()
 	require("config.plugins.telescope").setup()

@@ -33,4 +33,3 @@ allow_secret_values = ["secret123", "mypassword"]
 
 [settings.write_targets]
 tools = "~/.config/mise/config.local.toml"
-
