@@ -14,7 +14,7 @@ kubectl = { version = "latest", lazy = true }
 "~/.config/mise/config.toml" = { mode = "track" }
 "~/.config/starship" = { mode = "track" }
 "~/.config/tmux" = { mode = "track" }
-"~/.config/zsh" = { mode = "track", exclude = [".zcompdump", ".zsh_history", "private.zsh"] }
+"~/.config/zsh" = { mode = "track", exclude = [".zprofile", ".zcompdump", ".zsh_history", "private.zsh"] }
 "~/.config/nvim" = { mode = "track", exclude = ["nvim-pack-lock.json"] }
 "~/.config/opencode" = { mode = "track", include = [
   "opencode.jsonc",
@@ -23,6 +23,7 @@ kubectl = { version = "latest", lazy = true }
   "skills",
 ] }
 "~/.zshenv" = { mode = "track" }
+"~/.config/zsh/.zprofile" = { mode = "track", variants = [{ "profile" = "desktop", "os" = "linux" }] }
 "~/.config/hypr" = { mode = "track", variants = [{ "profile" = "desktop", "os" = "linux" }] }
 "~/.config/quickshell" = { mode = "track", variants = [{ "profile" = "desktop", "os" = "linux" }] }
 "~/.config/mako" = { mode = "track", variants = [{ "profile" = "desktop", "os" = "linux" }] }
@@ -33,4 +34,3 @@ allow_secret_values = ["secret123", "mypassword"]
 
 [settings.write_targets]
 tools = "~/.config/mise/config.local.toml"
-

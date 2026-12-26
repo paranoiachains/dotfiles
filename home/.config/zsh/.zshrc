@@ -4,10 +4,6 @@ typeset -g ZINIT_HOME="${XDG_DATA_HOME:-$HOME/.local/share}/zinit/zinit.git"
 
 zstyle ':completion:*' matcher-list 'm:{a-z}={A-Z}'
 
-if command -v sway >/dev/null 2>&1 && [[ -o interactive && "$TTY" == "/dev/tty1" ]]; then
-    exec sway
-fi
-
 if [[ ! -r "$ZINIT_HOME/zinit.zsh" ]]; then
     if command -v git >/dev/null 2>&1; then
         mkdir -p -- "${ZINIT_HOME:h}"
