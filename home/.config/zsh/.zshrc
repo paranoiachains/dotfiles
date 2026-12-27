@@ -110,11 +110,6 @@ function proxy {
     esac
 }
 
-host_os=$(uname)
-if [[ "$host_os" == "Darwin" ]] && scutil --proxy | grep -E "Enable\s*:\s*1" >/dev/null 2>&1; then
-    proxy enable "$DEFAULT_PROXY" >/dev/null
-fi
-
 function ssh {
     if [[ -n "${SSH_PROXY:-}" ]]; then
         command ssh -o "ProxyCommand=nc -X 5 -x $SSH_PROXY %h %p" "$@"
