@@ -26,10 +26,6 @@
         "url": "http://127.0.0.1:9876/mcp",
         "disabled": true,
       },
-      "exa": {
-        "type": "remote",
-        "url": "https://mcp.exa.ai/mcp",
-      },
     },
   },
 }

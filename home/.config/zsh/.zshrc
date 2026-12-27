@@ -4,10 +4,6 @@ typeset -g ZINIT_HOME="${XDG_DATA_HOME:-$HOME/.local/share}/zinit/zinit.git"
 
 zstyle ':completion:*' matcher-list 'm:{a-z}={A-Z}'
 
-if command -v sway >/dev/null 2>&1 && [[ -o interactive && "$TTY" == "/dev/tty1" ]]; then
-    exec sway
-fi
-
 if [[ ! -r "$ZINIT_HOME/zinit.zsh" ]]; then
     if command -v git >/dev/null 2>&1; then
         mkdir -p -- "${ZINIT_HOME:h}"
@@ -113,11 +109,6 @@ function proxy {
         ;;
     esac
 }
-
-host_os=$(uname)
-if [[ "$host_os" == "Darwin" ]] && scutil --proxy | grep -E "Enable\s*:\s*1" >/dev/null 2>&1; then
-    proxy enable "$DEFAULT_PROXY" >/dev/null
-fi
 
 function ssh {
     if [[ -n "${SSH_PROXY:-}" ]]; then
