@@ -94,9 +94,24 @@
       "encrypt": false,
       "variants": [],
       "exclude": [
+        ".zprofile",
         ".zcompdump",
         ".zsh_history",
         "private.zsh"
+      ]
+    },
+    {
+      "path": "home/.config/zsh/.zprofile",
+      "autosave": true,
+      "encrypt": false,
+      "variants": [
+        {
+          "os": [
+            "linux"
+          ],
+          "profile": "desktop",
+          "default": false
+        }
       ]
     },
     {
