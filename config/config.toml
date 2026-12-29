@@ -14,6 +14,7 @@ kubectl = { version = "latest", lazy = true }
 "~/.config/mise/config.toml" = { mode = "track" }
 "~/.config/starship" = { mode = "track" }
 "~/.config/tmux" = { mode = "track" }
+"~/.config/fsh" = { mode = "track" }
 "~/.config/zsh" = { mode = "track", exclude = [".zprofile", ".zcompdump", ".zsh_history", "private.zsh"] }
 "~/.config/nvim" = { mode = "track", exclude = ["nvim-pack-lock.json"] }
 "~/.config/opencode" = { mode = "track", include = [

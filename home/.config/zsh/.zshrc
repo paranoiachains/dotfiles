@@ -51,6 +51,15 @@ if command -v zinit >/dev/null 2>&1; then
     zinit light hlissner/zsh-autopair
 fi
 
+# TokyoNight theme for fast-syntax-highlighting. On first load (or after
+# clearing the cache) default to Night; use `fast-theme XDG:tokyonight-storm`
+# to switch permanently, or `fast-theme -t XDG:tokyonight-night` to preview.
+if (( $+functions[fast-theme] )) \
+    && [[ ! -e "$FAST_WORK_DIR/current_theme.zsh" ]] \
+    && [[ -r "${XDG_CONFIG_HOME:-$HOME/.config}/fsh/tokyonight-night.ini" ]]; then
+    fast-theme -q "${XDG_CONFIG_HOME:-$HOME/.config}/fsh/tokyonight-night.ini"
+fi
+
 export STARSHIP_CONFIG="$XDG_CONFIG_HOME/starship/starship.toml"
 
 if command -v starship >/dev/null 2>&1; then

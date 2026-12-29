@@ -1,5 +1,3 @@
-vim.cmd.syntax("off")
-
 local function on_jump(diagnostic, bufnr)
 	if not diagnostic then
 		return

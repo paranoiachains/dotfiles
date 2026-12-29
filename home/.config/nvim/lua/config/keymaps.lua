@@ -9,6 +9,8 @@ vim.keymap.set({ "n", "v", "o" }, "$", "g_", { noremap = true })
 
 vim.keymap.set("n", "<Esc>", vim.cmd.nohlsearch, { silent = true })
 
+vim.keymap.set("t", "<C-\\>", "<C-\\><C-n>", { noremap = true })
+
 -- stolen from lazy
 vim.api.nvim_create_autocmd("TextYankPost", {
 	group = vim.api.nvim_create_augroup("highlight-yank", { clear = true }),
@@ -64,6 +66,6 @@ vim.keymap.set("n", "<C-t>", function()
 	vim.cmd.startinsert()
 end, { desc = "Open terminal" })
 
-vim.keymap.set("i", "<c-k>", function()
+vim.keymap.set("i", "<C-k>", function()
 	vim.lsp.completion.get()
 end)
