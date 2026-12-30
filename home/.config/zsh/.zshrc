@@ -51,12 +51,6 @@ if command -v zinit >/dev/null 2>&1; then
     zinit light hlissner/zsh-autopair
 fi
 
-if (($+functions[fast-theme])) &&
-    [[ ! -e "$FAST_WORK_DIR/current_theme.zsh" ]] &&
-    [[ -r "${XDG_CONFIG_HOME:-$HOME/.config}/fsh/tokyonight-night.ini" ]]; then
-    fast-theme -q "${XDG_CONFIG_HOME:-$HOME/.config}/fsh/tokyonight-night.ini"
-fi
-
 export STARSHIP_CONFIG="$XDG_CONFIG_HOME/starship/starship.toml"
 
 if command -v starship >/dev/null 2>&1; then
