@@ -95,7 +95,7 @@
       "variants": [],
       "exclude": [
         ".zprofile",
-        ".zcompdump",
+        ".zcompdump*",
         ".zsh_history",
         "private.zsh"
       ]

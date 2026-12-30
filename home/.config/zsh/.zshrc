@@ -1,55 +1,9 @@
 #!/usr/bin/env zsh
-
-typeset -g ZINIT_HOME="${XDG_DATA_HOME:-$HOME/.local/share}/zinit/zinit.git"
-
 zstyle ':completion:*' matcher-list 'm:{a-z}={A-Z}'
 
-if [[ ! -r "$ZINIT_HOME/zinit.zsh" ]]; then
-    if command -v git >/dev/null 2>&1; then
-        mkdir -p -- "${ZINIT_HOME:h}"
-        git clone https://github.com/zdharma-continuum/zinit.git "$ZINIT_HOME"
-    else
-        print -u2 "zsh: git is required to install zinit"
-    fi
-fi
+setopt extended_glob
 
-if [[ -r "$ZINIT_HOME/zinit.zsh" ]]; then
-    source "$ZINIT_HOME/zinit.zsh"
-fi
-
-if command -v zinit >/dev/null 2>&1; then
-    zinit ice depth=1
-    export ZVM_SYSTEM_CLIPBOARD_ENABLED=true
-
-    function zvm_config {
-        local normal_cursor insert_cursor visual_cursor visual_line_cursor oppend_cursor
-
-        normal_cursor="$(zvm_cursor_style "$ZVM_NORMAL_MODE_CURSOR")"
-        insert_cursor="$(zvm_cursor_style "$ZVM_INSERT_MODE_CURSOR")"
-        visual_cursor="$(zvm_cursor_style "$ZVM_VISUAL_MODE_CURSOR")"
-        visual_line_cursor="$(zvm_cursor_style "$ZVM_VISUAL_LINE_MODE_CURSOR")"
-        oppend_cursor="$(zvm_cursor_style "$ZVM_OPPEND_MODE_CURSOR")"
-
-        ZVM_NORMAL_MODE_CURSOR="${normal_cursor}"$'\e\e]12;#c0caf5\a'
-        ZVM_INSERT_MODE_CURSOR="${insert_cursor}"$'\e\e]12;#c0caf5\a'
-        ZVM_VISUAL_MODE_CURSOR="${visual_cursor}"$'\e\e]12;#c0caf5\a'
-        ZVM_VISUAL_LINE_MODE_CURSOR="${visual_line_cursor}"$'\e\e]12;#c0caf5\a'
-        ZVM_OPPEND_MODE_CURSOR="${oppend_cursor}"$'\e\e]12;#c0caf5\a'
-
-        ZVM_VI_HIGHLIGHT_BACKGROUND="#283457"
-        ZVM_VI_HIGHLIGHT_FOREGROUND="#c0caf5"
-    }
-
-    zinit light jeffreytse/zsh-vi-mode
-
-    zinit light zdharma-continuum/fast-syntax-highlighting
-
-    zinit ice wait lucid
-    zinit light zsh-users/zsh-autosuggestions
-
-    zinit ice wait lucid
-    zinit light hlissner/zsh-autopair
-fi
+typeset -U path PATH
 
 export STARSHIP_CONFIG="$XDG_CONFIG_HOME/starship/starship.toml"
 
@@ -119,7 +73,12 @@ function ssh {
 }
 
 autoload -Uz compinit
-compinit
+if [[ -n "$ZDOTDIR/.zcompdump"(#qN.mh+24) ]]; then
+    compinit
+    zcompile "$ZDOTDIR/.zcompdump"
+else
+    compinit -C
+fi
 
 export EDITOR="${EDITOR:-nvim}"
 export VISUAL="${VISUAL:-$EDITOR}"
@@ -129,10 +88,43 @@ export NO_PROXY=localhost,127.0.0.1
 
 if command -v systemd-detect-virt &>/dev/null && systemd-detect-virt --quiet; then
     export PHYSICAL_OR_VIRTUAL="virt"
+    export STARSHIP_SHOW_HOSTNAME=1
 else
     export PHYSICAL_OR_VIRTUAL="phys"
+    unset STARSHIP_SHOW_HOSTNAME
 fi
 
 export UV_SYSTEM_CERTS=true
 
 export KEYTIMEOUT=1
+
+export PLUGINS_DIR="${PLUGINS_DIR:-$HOME/.local/share/zsh}"
+
+typeset -ga ZSH_PLUGINS=(
+    "jeffreytse/zsh-vi-mode:zsh-vi-mode.plugin.zsh"
+    "zsh-users/zsh-autosuggestions:zsh-autosuggestions.zsh"
+    "zsh-users/zsh-syntax-highlighting:zsh-syntax-highlighting.zsh"
+)
+
+for _spec in "${ZSH_PLUGINS[@]}"; do
+    _repo="${_spec%%:*}"
+    _entry="${_spec#*:}"
+    if [[ -r "$PLUGINS_DIR/${_repo#*/}/$_entry" ]]; then
+        source "$PLUGINS_DIR/${_repo#*/}/$_entry"
+    fi
+done
+unset _spec _repo _entry
+
+install-zsh-plugins() {
+    local spec repo dir
+    mkdir -p "$PLUGINS_DIR" || return
+    for spec in "${ZSH_PLUGINS[@]}"; do
+        repo="${spec%%:*}"
+        dir="$PLUGINS_DIR/${repo#*/}"
+        if [[ -d "$dir/.git" ]]; then
+            git -C "$dir" pull --ff-only || return
+        else
+            git clone --depth 1 "https://github.com/$repo.git" "$dir" || return
+        fi
+    done
+}

@@ -1,4 +1,4 @@
-"$schema" = 'https://starship.rs/config-schema.json'
+"$schema" = "https://starship.rs/config-schema.json"
 
 continuation_prompt = "[.](bright-black) "
 
@@ -7,7 +7,7 @@ add_newline = false
 format = """
 $container\
 $env_var \
-${custom.vm_hostname}\
+$hostname\
 $directory \
 $git_branch\
 $character
@@ -29,8 +29,8 @@ vimcmd_replace_symbol = "[<](white)"
 vimcmd_replace_one_symbol = "[<](white)"
 
 [env_var]
-variable = 'PHYSICAL_OR_VIRTUAL'
-format = '[$env_value](bold italic white)'
+variable = "PHYSICAL_OR_VIRTUAL"
+format = "[$env_value](bold italic white)"
 
 [container]
 symbol = ""
@@ -43,26 +43,16 @@ truncate_to_repo = true
 truncation_length = 0
 read_only = ""
 home_symbol = "~"
-repo_root_format = '[$before_root_path]($before_repo_root_style)[$repo_root]($repo_root_style)[$path]($style)[$read_only]($read_only_style) '
+repo_root_format = "[$before_root_path]($before_repo_root_style)[$repo_root]($repo_root_style)[$path]($style)[$read_only]($read_only_style) "
 
 [git_branch]
-format = '[$symbol$branch(:$remote_branch)]($style) '
+format = "[$symbol$branch(:$remote_branch)]($style) "
 symbol = "git:"
 truncation_symbol = "..."
 style = "bold white"
 
 [hostname]
 ssh_only = false
-format = "$hostname"
 trim_at = "."
-[status]
-symbol = "[x](bold red) "
-not_executable_symbol = "noexec"
-not_found_symbol = "notfound"
-sigint_symbol = "sigint"
-signal_symbol = "sig"
-
-[custom.vm_hostname]
-command = "hostname -s"
-when = 'test "$PHYSICAL_OR_VIRTUAL" = "virt"'
-format = "@[$output](bold purple) "
+detect_env_vars = ["STARSHIP_SHOW_HOSTNAME"]
+format = "@[$hostname](bold purple) "
