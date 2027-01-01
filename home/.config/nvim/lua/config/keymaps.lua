@@ -11,6 +11,11 @@ vim.keymap.set("n", "<Esc>", vim.cmd.nohlsearch, { silent = true })
 
 vim.keymap.set("t", "<C-\\>", "<C-\\><C-n>", { noremap = true })
 
+vim.keymap.set("n", "<leader>w", function()
+	local bufnr = vim.api.nvim_get_current_buf()
+	require("conform").format({ timeout_ms = 500, bufnr = bufnr, async = true, quiet = true })
+end, { noremap = true })
+
 -- stolen from lazy
 vim.api.nvim_create_autocmd("TextYankPost", {
 	group = vim.api.nvim_create_augroup("highlight-yank", { clear = true }),
