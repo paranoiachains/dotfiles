@@ -11,6 +11,8 @@ vim.keymap.set("n", "<Esc>", vim.cmd.nohlsearch, { silent = true })
 
 vim.keymap.set("t", "<C-\\>", "<C-\\><C-n>", { noremap = true })
 
+vim.cmd([[inoremap <expr> <cr> pumvisible() ? '<c-y>' : '<cr>']])
+
 vim.keymap.set("n", "<leader>w", function()
 	local bufnr = vim.api.nvim_get_current_buf()
 	require("conform").format({ timeout_ms = 500, bufnr = bufnr, async = true, quiet = true })

@@ -1,5 +1,5 @@
 return {
-	cmd = { "tsc", "--lsp", "-stdio" },
+	cmd = { "tsc", "--lsp", "--stdio" },
 	filetypes = {
 		"typescript",
 		"typescriptreact",
